@@ -1,0 +1,174 @@
+html {
+  font-size: 14px;
+}
+
+@media (min-width: 768px) {
+  html {
+    font-size: 16px;
+  }
+}
+
+.btn:focus,
+.btn:active:focus,
+.btn-link.nav-link:focus,
+.form-control:focus,
+.form-check-input:focus {
+  box-shadow: 0 0 0 0.1rem white, 0 0 0 0.25rem #258cfb;
+}
+
+html {
+  min-height: 100%;
+  position: relative;
+}
+
+body {
+  background: #f6f7f9;
+  color: #1d2733;
+  margin-bottom: 60px;
+}
+
+.form-floating > .form-control-plaintext::placeholder,
+.form-floating > .form-control::placeholder {
+  color: var(--bs-secondary-color);
+  text-align: end;
+}
+
+.form-floating > .form-control-plaintext:focus::placeholder,
+.form-floating > .form-control:focus::placeholder {
+  text-align: start;
+}
+
+.page-header {
+  margin: 2rem 0 1.5rem;
+}
+
+.page-header h1 {
+  font-size: clamp(2rem, 4vw, 3rem);
+  font-weight: 700;
+  margin: 0;
+}
+
+.validator-form {
+  display: grid;
+  gap: 1.25rem;
+}
+
+.validator-card {
+  background: #ffffff;
+  border: 1px solid #d9dee7;
+  border-radius: 8px;
+  box-shadow: 0 10px 24px rgba(29, 39, 51, 0.06);
+  padding: 1.25rem;
+}
+
+.section-heading {
+  align-items: center;
+  display: flex;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.section-heading h2 {
+  font-size: 1.25rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.section-number {
+  align-items: center;
+  background: #1f5eff;
+  border-radius: 50%;
+  color: #ffffff;
+  display: inline-flex;
+  font-weight: 700;
+  height: 2rem;
+  justify-content: center;
+  line-height: 1;
+  width: 2rem;
+}
+
+.code-field {
+  font-family: Consolas, "Courier New", monospace;
+  min-height: 8rem;
+  resize: vertical;
+  white-space: pre-wrap;
+}
+
+.output-field {
+  background: #fbfcfe;
+  min-height: 4rem;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-start;
+}
+
+.result-card {
+  margin-top: 1.25rem;
+}
+
+.result-counts {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  margin: 0 0 1.25rem;
+}
+
+.result-counts div {
+  border: 1px solid #e1e6ef;
+  border-radius: 8px;
+  padding: 1rem;
+}
+
+.result-counts dt {
+  color: #5d6a7b;
+  font-size: 0.9rem;
+  font-weight: 600;
+  margin-bottom: 0.35rem;
+}
+
+.result-counts dd {
+  color: #1d2733;
+  font-size: 1.75rem;
+  font-weight: 700;
+  margin: 0;
+}
+
+.output-group + .output-group {
+  margin-top: 1rem;
+}
+
+.result-message {
+  border-radius: 8px;
+  font-weight: 600;
+  padding: 1rem;
+}
+
+.success-message {
+  background: #e9f8ef;
+  border: 1px solid #b9e9c9;
+  color: #186035;
+}
+
+.error-message {
+  background: #fff0f0;
+  border: 1px solid #ffc6c6;
+  color: #8a1f1f;
+}
+
+.neutral-message {
+  background: #f4f7fb;
+  border: 1px solid #dce4ef;
+  color: #4f5f73;
+}
+
+@media (max-width: 575.98px) {
+  .validator-card {
+    padding: 1rem;
+  }
+
+  .actions .btn {
+    width: 100%;
+  }
+}
