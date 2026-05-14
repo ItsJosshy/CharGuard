@@ -1,37 +1,128 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>@ViewData["Title"] - CharGuard</title>
+    <script>
+        (() => {
+            const storageKey = "charguard-theme";
+            const root = document.documentElement;
+
+            const getSystemTheme = () => {
+                const systemPrefersDark = window.matchMedia
+                    && window.matchMedia("(prefers-color-scheme: dark)").matches;
+
+                return systemPrefersDark ? "dark" : "light";
+            };
+
+            const getStoredTheme = () => {
+                try {
+                    const theme = localStorage.getItem(storageKey);
+                    return theme === "light" || theme === "dark" ? theme : null;
+                } catch {
+                    return null;
+                }
+            };
+
+            const persistTheme = (theme) => {
+                try {
+                    localStorage.setItem(storageKey, theme);
+                } catch {
+                }
+            };
+
+            const applyTheme = (theme, toggle) => {
+                root.dataset.theme = theme;
+                root.style.colorScheme = theme;
+
+                if (!toggle) {
+                    return;
+                }
+
+                const isDark = theme === "dark";
+                toggle.setAttribute("aria-pressed", String(isDark));
+                toggle.setAttribute("aria-label", isDark ? "Switch to light mode" : "Switch to dark mode");
+
+                toggle.querySelectorAll("[data-theme-option]").forEach((option) => {
+                    option.classList.toggle("is-active", option.dataset.themeOption === theme);
+                });
+            };
+
+            const initializeThemeToggle = () => {
+                const toggle = document.querySelector("[data-theme-toggle]");
+                const theme = root.dataset.theme === "dark" || root.dataset.theme === "light"
+                    ? root.dataset.theme
+                    : getStoredTheme() ?? getSystemTheme();
+
+                applyTheme(theme, toggle);
+
+                if (!toggle || toggle.dataset.themeInitialized === "true") {
+                    return;
+                }
+
+                toggle.dataset.themeInitialized = "true";
+                toggle.addEventListener("click", () => {
+                    const nextTheme = root.dataset.theme === "dark" ? "light" : "dark";
+                    applyTheme(nextTheme, toggle);
+                    persistTheme(nextTheme);
+                });
+            };
+
+            try {
+                applyTheme(getStoredTheme() ?? getSystemTheme());
+            } catch {
+                root.dataset.theme = "light";
+                root.style.colorScheme = "light";
+            }
+
+            window.CharGuardTheme = {
+                initialize: initializeThemeToggle
+            };
+
+            if (document.readyState === "loading") {
+                document.addEventListener("DOMContentLoaded", initializeThemeToggle);
+            } else {
+                initializeThemeToggle();
+            }
+        })();
+    </script>
     <script type="importmap"></script>
-    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css" />
-    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true" />
-    <link rel="stylesheet" href="~/CharGuard.styles.css" asp-append-version="true" />
+    <link rel="stylesheet" href="/lib/bootstrap/dist/css/bootstrap.min.css" />
+    <link rel="stylesheet" href="/css/site.css" />
 </head>
 <body>
-    <header>
-        <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow">
-            <div class="container">
-                <a class="navbar-brand" asp-area="" asp-page="/Index">CharGuard</a>
+    <div class="app-shell">
+        <header class="app-header">
+            <div class="app-header-inner">
+                <a class="app-brand" asp-area="" asp-page="/Index" aria-label="CharGuard home">
+                    <span class="app-brand-mark" aria-hidden="true">CG</span>
+                    <span>CharGuard</span>
+                </a>
+
+                <button class="theme-toggle"
+                        type="button"
+                        data-theme-toggle
+                        aria-label="Switch theme"
+                        aria-pressed="false">
+                    <span class="theme-option" data-theme-option="light">Light</span>
+                    <span class="theme-option" data-theme-option="dark">Dark</span>
+                </button>
             </div>
-        </nav>
-    </header>
-    <div class="container">
-        <main role="main" class="pb-3">
+        </header>
+
+        <main class="app-main" role="main">
             @RenderBody()
         </main>
+
+        <footer class="app-footer">
+            &copy; 2026 - CharGuard
+        </footer>
     </div>
 
-    <footer class="border-top footer text-muted">
-        <div class="container">
-            &copy; 2026 - CharGuard
-        </div>
-    </footer>
-
-    <script src="~/lib/jquery/dist/jquery.min.js"></script>
-    <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="/lib/jquery/dist/jquery.min.js"></script>
+    <script src="/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/js/site.js"></script>
 
     @await RenderSectionAsync("Scripts", required: false)
 </body>

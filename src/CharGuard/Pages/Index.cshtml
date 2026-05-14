@@ -4,98 +4,106 @@
     ViewData["Title"] = "Character Validator";
 }
 
-<header class="page-header">
-    <h1>Character Validator</h1>
-</header>
-
-<form method="post" class="validator-form">
-    <section class="validator-card" aria-labelledby="allowed-heading">
-        <div class="section-heading">
-            <span class="section-number">1</span>
-            <h2 id="allowed-heading">Allowed Characters</h2>
+<div class="page-stack">
+    <header class="page-intro">
+        <div>
+            <p class="eyebrow">Character set check</p>
+            <h1>Validate a string</h1>
         </div>
-        <label asp-for="AllowedCharacters" class="form-label"></label>
-        <textarea asp-for="AllowedCharacters"
-                  class="form-control code-field"
-                  rows="5"
-                  spellcheck="false"
-                  placeholder="@IndexModel.AllowedCharactersExample"></textarea>
-        <span asp-validation-for="AllowedCharacters" class="text-danger"></span>
-    </section>
+        <p>Paste an allowed character list and compare it with any input string.</p>
+    </header>
 
-    <section class="validator-card" aria-labelledby="input-heading">
-        <div class="section-heading">
-            <span class="section-number">2</span>
-            <h2 id="input-heading">String to Validate</h2>
-        </div>
-        <label asp-for="InputToValidate" class="form-label"></label>
-        <textarea asp-for="InputToValidate"
-                  class="form-control code-field"
-                  rows="5"
-                  spellcheck="false"
-                  placeholder="@IndexModel.InputToValidateExample"></textarea>
-        <span asp-validation-for="InputToValidate" class="text-danger"></span>
-    </section>
-
-    <div class="actions">
-        <button type="submit" class="btn btn-primary btn-lg">Check String</button>
-    </div>
-</form>
-
-<section class="validator-card result-card" aria-labelledby="invalid-heading" aria-live="polite">
-    <div class="section-heading">
-        <span class="section-number">3</span>
-        <h2 id="invalid-heading">Invalid Characters</h2>
-    </div>
-
-    @if (Model.Result is not null)
-    {
-        if (Model.Result.IsValid)
-        {
-            <div class="result-message success-message" role="status">
-                All characters are valid.
-            </div>
-        }
-        else
-        {
-            <dl class="result-counts">
-                <div>
-                    <dt>Total invalid occurrences</dt>
-                    <dd>@Model.Result.InvalidOccurrenceCount</dd>
+    <div class="validator-workspace">
+        <form method="post" class="validator-form">
+            <section class="panel input-panel" aria-labelledby="allowed-heading">
+                <div class="section-heading">
+                    <span class="section-number">01</span>
+                    <h2 id="allowed-heading">Allowed Characters</h2>
                 </div>
-                <div>
-                    <dt>Unique invalid characters</dt>
-                    <dd>@Model.Result.UniqueInvalidCharacterCount</dd>
+                <label asp-for="AllowedCharacters" class="field-label">Allowed character list</label>
+                <textarea asp-for="AllowedCharacters"
+                          class="form-control code-field"
+                          rows="5"
+                          spellcheck="false"
+                          placeholder="@IndexModel.AllowedCharactersExample"></textarea>
+                <span asp-validation-for="AllowedCharacters" class="validation-message"></span>
+            </section>
+
+            <section class="panel input-panel" aria-labelledby="input-heading">
+                <div class="section-heading">
+                    <span class="section-number">02</span>
+                    <h2 id="input-heading">String to Validate</h2>
                 </div>
-            </dl>
+                <label asp-for="InputToValidate" class="field-label">Input string</label>
+                <textarea asp-for="InputToValidate"
+                          class="form-control code-field"
+                          rows="5"
+                          spellcheck="false"
+                          placeholder="@IndexModel.InputToValidateExample"></textarea>
+                <span asp-validation-for="InputToValidate" class="validation-message"></span>
+            </section>
 
-            <div class="output-group">
-                <label for="uniqueInvalidCharacters" class="form-label">Unique invalid characters</label>
-                <textarea id="uniqueInvalidCharacters"
-                          class="form-control code-field output-field"
-                          rows="2"
-                          readonly>@Model.Result.UniqueInvalidCharactersText</textarea>
+            <div class="actions">
+                <button type="submit" class="primary-action">Check String</button>
+            </div>
+        </form>
+
+        <section class="panel result-panel" aria-labelledby="invalid-heading" aria-live="polite">
+            <div class="section-heading">
+                <span class="section-number">03</span>
+                <h2 id="invalid-heading">Invalid Characters</h2>
             </div>
 
-            <div class="output-group">
-                <label for="invalidOccurrences" class="form-label">Invalid character occurrences</label>
-                <textarea id="invalidOccurrences"
-                          class="form-control code-field output-field"
-                          rows="3"
-                          readonly>@Model.Result.InvalidOccurrencesText</textarea>
-            </div>
-        }
-    }
-    else if (Model.HasSubmitted)
-    {
-        <div class="result-message error-message" role="alert">
-            Fix the highlighted fields and check the string again.
-        </div>
-    }
-    else
-    {
-        <div class="result-message neutral-message">
-            Results will appear here after checking the string.
-        </div>
-    }
-</section>
+            @if (Model.Result is not null)
+            {
+                if (Model.Result.IsValid)
+                {
+                    <div class="result-message success-message" role="status">
+                        All characters are valid.
+                    </div>
+                }
+                else
+                {
+                    <dl class="result-counts">
+                        <div>
+                            <dt>Total occurrences</dt>
+                            <dd>@Model.Result.InvalidOccurrenceCount</dd>
+                        </div>
+                        <div>
+                            <dt>Unique characters</dt>
+                            <dd>@Model.Result.UniqueInvalidCharacterCount</dd>
+                        </div>
+                    </dl>
+
+                    <div class="output-group">
+                        <label for="uniqueInvalidCharacters" class="field-label">Unique invalid characters</label>
+                        <textarea id="uniqueInvalidCharacters"
+                                  class="form-control code-field output-field"
+                                  rows="2"
+                                  readonly>@Model.Result.UniqueInvalidCharactersText</textarea>
+                    </div>
+
+                    <div class="output-group">
+                        <label for="invalidOccurrences" class="field-label">Invalid character occurrences</label>
+                        <textarea id="invalidOccurrences"
+                                  class="form-control code-field output-field"
+                                  rows="3"
+                                  readonly>@Model.Result.InvalidOccurrencesText</textarea>
+                    </div>
+                }
+            }
+            else if (Model.HasSubmitted)
+            {
+                <div class="result-message error-message" role="alert">
+                    Fix the highlighted fields and check the string again.
+                </div>
+            }
+            else
+            {
+                <div class="result-message neutral-message">
+                    Results will appear here after checking the string.
+                </div>
+            }
+        </section>
+    </div>
+</div>
